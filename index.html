@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinity Ware™</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0e0e0e;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Boot-up intro */
+    #bootup {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      animation: fadeOut 3s ease forwards;
+      animation-delay: 2.5s;
+    }
+
+    #bootup h1 {
+      font-size: 3em;
+      color: #00ffff;
+      text-shadow: 0 0 20px #00ffff;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    /* Particle background */
+    #particles-js {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap-reverse;
+      gap: 40px;
+      padding: 60px 20px 30px;
+    }
+
+    .hero img {
+      width: 360px;
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 0 30px #00ffff88;
+    }
+
+    .hero-text {
+      max-width: 500px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dev-tag {
+      font-size: 1em;
+      color: #00ffff;
+      text-shadow: 0 0 6px #00ffff;
+    }
+
+    h1 {
+      font-size: 3.5em;
+      color: #00ffff;
+      margin: 0;
+      text-shadow: 0 0 10px #00ffff;
+    }
+
+    p.tagline {
+      font-size: 1.2em;
+      color: #ccc;
+      margin: 0 0 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 24px;
+      margin: 10px 5px;
+      font-size: 1em;
+      color: #0e0e0e;
+      background-color: #00ffff;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 0 10px #00ffff88;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      background-color: #00cccc;
+      transform: scale(1.05);
+    }
+
+    #popup {
+      display: none;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #00ff88;
+    }
+
+    .features {
+      margin: 60px auto;
+      max-width: 1000px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .features h2 {
+      color: #00ffff;
+      margin-bottom: 30px;
+      text-shadow: 0 0 8px #00ffff;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background-color: #1a1a1a;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 0 12px #00ffff33;
+      transition: transform 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px #00ffff55;
+    }
+
+    .feature-card strong {
+      display: block;
+      font-size: 1.1em;
+      color: #00ffff;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.95em;
+      color: #ccc;
+      margin: 0;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div id="bootup">
+    <h1>Infinity Ware™</h1>
+  </div>
+
+  <div id="particles-js"></div>
+
+  <div class="hero">
+    <div class="hero-text">
+      <div class="dev-tag">Made by Yermox</div>
+      <h1>Infinity Ware™</h1>
+      <p class="tagline">Like steroids for Vape V4.</p>
+      <button class="button" onclick="copyScript()">Get Script</button>
+      <a href="https://www.mediafire.com/file/wj321838g2j4qxh/Infinity_Ware.zip/file" class="button" target="_blank">Download Config</a>
+      <div id="popup">Script has been copied!</div>
+    </div>
+    <img src="https://7granddadpgn.github.io/files/vape_hero_sword_illustration_final%201.png" alt="Infinity Ware Avatar" />
+  </div>
+
+  <div class="features">
+    <h2>🧠 Infinity Ware Exclusive Features</h2>
+    <div class="feature-list">
+      <div class="feature-card"><strong>Player TP</strong><p>Tween-teleports you to the nearest enemy target.</p></div>
+      <div class="feature-card"><strong>Mouse TP</strong><p>Instantly teleports you to your mouse cursor’s location.</p></div>
+      <div class="feature-card"><strong>ActivateBypass</strong><p>Disables anticheat systems for full module freedom.</p></div>
+      <div class="feature-card"><strong>AntiHit / Godmode</strong><p>Prevents incoming damage and knockback.</p></div>
+      <div class="feature-card"><strong>Aesthetic Lightning</strong><p>Stylish lightning FX during combat.</p></div>
+      <div class="feature-card"><strong>Rich Shader</strong><p>Enhanced visuals with cinematic shader effects.</p></div>
+      <div class="feature-card"><strong>Staff Detector</strong><p>Alerts you when staff join the server.</p></div>
+      <div class="feature-card"><strong>VapePrivateDetector</strong><p>Detects Vape Private users to avoid blacklist triggers.</p></div>
+      <div class="feature-card"><strong>Invisibility</strong><p>Makes your character vanish from view.</p></div>
+      <div class="feature-card"><strong>StreamerMode</strong><p>Hides your username for clean content recording.</p></div>
+      <div class="feature-card"><strong>AntiAFK</strong><p>Prevents kick after 20 minutes of inactivity.</p></div>
+      <div class="feature-card"><strong>BedTP</strong><p>Teleports directly to the enemy’s bed for fast rushes.</p></div>
+      <div class="feature-card"><strong>Infinite Jump</strong><p>Allows unlimited jumping with no cooldown.</p></div>
+      <div class="feature-card"><strong>Texture Packs</strong><p>Custom visuals for blocks, items, and UI themes.</p></div>
+      <div class="feature-card"><strong>Weather Changer</strong><p>Lets you change in-game weather effects instantly.</p></div>
+    </div>
+  </div>
+
+  <footer>
+    Infinity Ware™ © 2025 — Config forged in cosmic fire.
+  </footer>
+
+  <script>
+  function copyScript() {
+    const script = `loadstring(game:HttpGet("https://raw.githubusercontent.com/Yermox/Infinity-Ware-Script/main/MainScript"))()`;
+    const tempInput = document.createElement("textarea");
+    tempInput.value = script;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    document.execCommand("copy");
+    document.body.removeChild(tempInput);
+
+    const popup = document.getElementById("popup");
+    popup.style.display = "block";
+    setTimeout(() => {
+      popup.style.display = "none";
+    }, 2000);
+  }
+</script>
